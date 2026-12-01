@@ -58,6 +58,8 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card)
 .card{background:var(--card);border-radius:14px;padding:14px 16px}
 .prog{height:6px;background:var(--seg);border-radius:3px;margin-top:4px}.prog i{display:block;height:6px;background:var(--ink);border-radius:3px}
 .msg{font-size:14px;font-weight:500;min-height:22px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.today{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.today b{font-size:16px}.today svg{flex:none}
+.lock{font-size:13px;color:var(--mute);grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:4px}
 .editbar{display:none;justify-content:space-between;align-items:center;gap:8px;background:var(--seg);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}.editbar.on{display:flex}
 .rep{max-width:1200px;margin:0 auto;padding:24px max(3vw,16px) 40px;display:flex;flex-direction:column;gap:18px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
@@ -131,10 +133,8 @@ th{font-weight:600;color:var(--mute)}
 </div>
 <label class="f">บริเวณที่ตรวจวัด<input id="area" list="areas" placeholder="เช่น ล็อบบี้ ชั้น 1" autocomplete="off" maxlength="80"></label>
 <datalist id="areas"></datalist>
-<div class="row2">
-<label class="f">วันที่<input type="date" id="date"></label>
-<label class="f">เวลา<input type="time" id="time"></label>
-</div>
+<div class="today" id="todayBox"></div>
+<input type="hidden" id="date">
 <div class="meter" id="meter">
 <label for="val" style="font-size:13px;color:var(--mute)">ค่า PM2.5 ที่วัดได้</label>
 <div class="big"><input id="val" inputmode="decimal" placeholder="0.0" autocomplete="off"><span>µg/m³</span></div>
@@ -180,6 +180,7 @@ th{font-weight:600;color:var(--mute)}
 <div class="wrap" style="max-width:720px">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><h1>ประวัติการบันทึก</h1>
 <div class="tools"><label class="f" style="width:200px">เดือน<input type="month" class="mon" id="monH"></label><button class="btn gh rf" type="button">โหลดข้อมูลล่าสุด</button></div></div>
+<p class="sub" style="margin:0">แก้ไขหรือลบได้เฉพาะรายการที่บันทึกวันนี้ รายการวันก่อนหน้าจะถูกล็อก</p>
 <div class="hl" id="hist"></div>
 </div>
 </section>
@@ -192,10 +193,9 @@ th{font-weight:600;color:var(--mute)}
 <div class="msg bad" id="pinMsg"></div>
 </form></div>
 
+<script src="config.js"></script>
 <script>
-// ===== ตั้งค่า: วาง Web App URL ของ Google Apps Script ระหว่างเครื่องหมาย ' ' =====
-const API_URL = 'https://script.google.com/macros/s/AKfycbzm_DO0W6L0dsvR06OrQeScSo6ewK9CRhrEdE_eMSVRxcYA5q9kGOYQec4-c0oJg4Wk/exec';
-// =====================================================================
+const API_URL = String(window.PM25_API_URL || '').trim();   // ตั้งค่า URL ในไฟล์ config.js
 {
 const LV=[{max:25,name:'สีฟ้า',txt:'คุณภาพอากาศดีมาก',c:'#3aa7e0'},{max:37.5,name:'สีเขียว',txt:'คุณภาพอากาศดี',c:'#55b65c'},{max:50,name:'สีเหลือง',txt:'ปานกลาง — กลุ่มเสี่ยงควรระวังตัว',c:'#f3c933'},{max:75,name:'สีส้ม',txt:'เริ่มมีผลกระทบต่อสุขภาพ — ลดหรือเลี่ยงกิจกรรมกลางแจ้ง',c:'#f3913a'},{max:Infinity,name:'สีแดง',txt:'มีผลกระทบต่อสุขภาพอย่างมาก — งดกิจกรรมกลางแจ้ง',c:'#dc3d2e'}];
 const RANGE=['0–25','25.1–37.5','37.6–50','50.1–75','75.1 ขึ้นไป'];
@@ -217,7 +217,7 @@ const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const $=id=>document.getElementById(id);
 const valid=r=>r&&(r.zone==='in'||r.zone==='out')&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&Number.isFinite(r.value);
 
-let rows=[],zone='in',editing=null,month=iso(new Date()).slice(0,7),lastLoad=0,busy=false;
+let today=iso(new Date()),rows=[],zone='in',editing=null,month=iso(new Date()).slice(0,7),lastLoad=0,busy=false;
 const PK='pm25-pin';
 let pin='';try{pin=localStorage.getItem(PK)||''}catch(e){}
 const status=t=>{$('status').textContent=t};
@@ -225,12 +225,13 @@ const status=t=>{$('status').textContent=t};
 /* ---------- ติดต่อหลังบ้าน (Google Apps Script) ---------- */
 function needPin(msg){$('pin').hidden=false;$('pinMsg').textContent=msg||'';setTimeout(()=>$('pinIn').focus(),50)}
 async function call(method,body){
-  if(!/^https:\/\/script\.google\.com\//.test(API_URL))throw new Error('ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html');
+  if(!/^https:\/\/script\.google\.com\//.test(API_URL))throw new Error('ยังไม่ได้ตั้งค่า URL ในไฟล์ config.js');
   const res=method==='GET'
     ?await fetch(API_URL+'?pin='+encodeURIComponent(pin)+'&t='+Date.now())
     :await fetch(API_URL,{method:'POST',body:JSON.stringify({...body,pin})});
   const j=await res.json();
   if(!j.ok){if(j.error==='pin'){try{localStorage.removeItem(PK)}catch(e){}needPin('รหัสไม่ถูกต้อง');throw new Error('pin')}throw new Error(j.error||'เกิดข้อผิดพลาด')}
+  if(j.today&&/^\d{4}-\d\d-\d\d$/.test(j.today)){today=j.today;nowFill()}
   if(Array.isArray(j.rows)){rows=j.rows.filter(valid);lastLoad=Date.now();renderAll()}
   return j;
 }
@@ -246,7 +247,8 @@ document.querySelectorAll('.rf').forEach(b=>b.addEventListener('click',load));
 $('bar').innerHTML=LV.map((l,i)=>`<div style="width:${[25,12.5,12.5,25,25][i]}%;background:${l.c}"></div>`).join('');
 $('legend').innerHTML=LV.map((l,i)=>`<span><span class="sw" style="background:${l.c}"></span>${RANGE[i]} ${l.txt.split(' — ')[0]}</span>`).join('');
 
-function nowFill(){const d=new Date();$('date').value=iso(d);$('time').value=pad(d.getHours())+':'+pad(d.getMinutes())}
+const TD=["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+function nowFill(){$('date').value=today;const d=parse(today);$('todayBox').innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>วัน${TD[d.getDay()]}ที่ ${thD(today)}</b><div class="sub">บันทึกได้เฉพาะวันนี้ · เวลาบันทึกอัตโนมัติ</div></div>`}
 function setZone(z){zone=z;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.z===z)));renderAreas()}
 function readVal(){const t=$('val').value.trim().replace(',','.');if(t==='')return null;const v=Number(t);return Number.isFinite(v)&&v>=0&&v<=1000?v:NaN}
 function meter(){
@@ -269,23 +271,20 @@ function endEdit(){editing=null;$('editbar').classList.remove('on');$('save').te
 
 $('form').addEventListener('submit',async ev=>{
   ev.preventDefault();if(busy)return;
-  const v=readVal(),area=$('area').value.trim(),date=$('date').value,time=$('time').value;
+  const v=readVal(),area=$('area').value.trim();
   if(!area)return setMsg('กรุณาระบุบริเวณที่ตรวจวัด','bad'),$('area').focus();
-  if(!date)return setMsg('กรุณาเลือกวันที่','bad');
   if(v===null||Number.isNaN(v))return setMsg('กรุณากรอกค่า PM2.5 เป็นตัวเลข 0–1000','bad'),$('val').focus();
-  const data={date,time:time||'',zone,area,value:v,note:$('note').value.trim()};
+  const data={zone,area,value:v,note:$('note').value.trim()};
   busy=true;$('save').disabled=true;setMsg('กำลังบันทึก…');
   try{
     await call('POST',editing?{action:'update',id:editing,data}:{action:'add',data});
     setMsg((editing?'แก้ไขแล้ว: ':'บันทึกแล้ว: ')+ZN[zone]+' · '+area+' · '+fv(v)+' µg/m³','ok');
     endEdit();$('val').value='';$('note').value='';meter();
-    const d=new Date();$('time').value=pad(d.getHours())+':'+pad(d.getMinutes());
   }catch(e){setMsg(e.message==='pin'?'กรุณากรอกรหัสเข้าใช้งาน แล้วกดบันทึกอีกครั้ง':e.message==='Failed to fetch'?'บันทึกไม่สำเร็จ: เชื่อมต่ออินเทอร์เน็ตไม่ได้ ข้อมูลในช่องยังอยู่ กดบันทึกอีกครั้งได้':'บันทึกไม่สำเร็จ: '+e.message,'bad')}
   busy=false;$('save').disabled=false;
 });
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setZone(b.dataset.z)));
 $('val').addEventListener('input',meter);
-$('date').addEventListener('change',weekProg);
 $('cancelEdit').addEventListener('click',()=>{endEdit();$('val').value='';$('note').value='';$('area').value='';nowFill();meter();weekProg();setMsg('')});
 
 /* ---------- หน้ารายงาน ---------- */
@@ -346,11 +345,11 @@ function renderReport(){
 /* ---------- หน้าประวัติ ---------- */
 function renderHist(){
   const list=rows.filter(r=>r.date.slice(0,7)===month).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
-  $('hist').innerHTML=list.length?list.map(r=>{const l=lvOf(r.value);return `<div class="hi"><div><span class="chip" style="background:${l.c};color:${inkOf(l)}">${fv(r.value)}</span> <b>${esc(r.area)}</b></div><div class="acts"><button class="sm" data-ed="${esc(r.id)}" type="button">แก้ไข</button><button class="sm" data-del="${esc(r.id)}" type="button">ลบ</button></div><div class="meta">${thD(r.date)} ${esc(r.time)} · ${ZN[r.zone]}${r.note?' · '+esc(r.note):''}</div></div>`}).join(''):'<div class="empty">ยังไม่มีรายการในเดือนนี้</div>';
+  $('hist').innerHTML=list.length?list.map(r=>{const l=lvOf(r.value);return `<div class="hi"><div><span class="chip" style="background:${l.c};color:${inkOf(l)}">${fv(r.value)}</span> <b>${esc(r.area)}</b></div>${r.date===today?`<div class="acts"><button class="sm" data-ed="${esc(r.id)}" type="button">แก้ไข</button><button class="sm" data-del="${esc(r.id)}" type="button">ลบ</button></div>`:'<div class="lock" title="แก้ไขหรือลบได้เฉพาะรายการของวันนี้"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ล็อกแล้ว</div>'}<div class="meta">${thD(r.date)} ${esc(r.time)} · ${ZN[r.zone]}${r.note?' · '+esc(r.note):''}</div></div>`}).join(''):'<div class="empty">ยังไม่มีรายการในเดือนนี้</div>';
 }
 $('hist').addEventListener('click',async e=>{
   const ed=e.target.closest('[data-ed]'),del=e.target.closest('[data-del]');
-  if(ed){const r=rows.find(x=>x.id===ed.dataset.ed);if(!r)return;editing=r.id;setZone(r.zone);$('area').value=r.area;$('date').value=r.date;$('time').value=r.time;$('val').value=String(r.value);$('note').value=r.note||'';$('editbar').classList.add('on');$('save').textContent='บันทึกการแก้ไข';meter();weekProg();setMsg('');location.hash='#record';return}
+  if(ed){const r=rows.find(x=>x.id===ed.dataset.ed);if(!r||r.date!==today)return;editing=r.id;setZone(r.zone);$('area').value=r.area;$('val').value=String(r.value);$('note').value=r.note||'';$('editbar').classList.add('on');$('save').textContent='บันทึกการแก้ไข';meter();weekProg();setMsg('');location.hash='#record';return}
   if(del){
     if(!del.classList.contains('armed')){del.classList.add('armed');del.textContent='ยืนยันลบ';setTimeout(()=>{del.classList.remove('armed');del.textContent='ลบ'},4000);return}
     del.disabled=true;del.textContent='กำลังลบ…';

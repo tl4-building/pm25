@@ -58,7 +58,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card)
 .card{background:var(--card);border-radius:14px;padding:14px 16px}
 .prog{height:6px;background:var(--seg);border-radius:3px;margin-top:4px}.prog i{display:block;height:6px;background:var(--ink);border-radius:3px}
 .msg{font-size:14px;font-weight:500;min-height:22px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
-.today{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.today b{font-size:16px}.today svg{flex:none}
+.todaybox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.todaybox b{font-size:16px}.todaybox svg{flex:none}
 .lock{font-size:13px;color:var(--mute);grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:4px}
 .editbar{display:none;justify-content:space-between;align-items:center;gap:8px;background:var(--seg);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}.editbar.on{display:flex}
 .rep{max-width:1200px;margin:0 auto;padding:24px max(3vw,16px) 40px;display:flex;flex-direction:column;gap:18px}
@@ -133,7 +133,7 @@ th{font-weight:600;color:var(--mute)}
 </div>
 <label class="f">บริเวณที่ตรวจวัด<input id="area" list="areas" placeholder="เช่น ล็อบบี้ ชั้น 1" autocomplete="off" maxlength="80"></label>
 <datalist id="areas"></datalist>
-<div class="today" id="todayBox"></div>
+<div class="todaybox" id="todayBox"></div>
 <input type="hidden" id="date">
 <div class="meter" id="meter">
 <label for="val" style="font-size:13px;color:var(--mute)">ค่า PM2.5 ที่วัดได้</label>

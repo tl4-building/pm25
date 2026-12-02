@@ -101,13 +101,50 @@ th{font-weight:600;color:var(--mute)}
 .sm{font:inherit;font-size:14px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .sm.armed{background:var(--bad);color:#fff;border-color:var(--bad)}
 @media(max-width:900px){.rbody{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:10}.tab{flex-direction:column;gap:0;font-size:12px;justify-content:center;padding:4px}.tab[aria-current=page]{background:none}main{padding-bottom:84px}}
+@media(max-width:760px){.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:10}.tab{flex-direction:column;gap:0;font-size:12px;justify-content:center;padding:4px}.tab[aria-current=page]{background:none}main{padding-bottom:84px}}
 @media(max-width:600px){.cal{grid-template-columns:repeat(7,minmax(0,1fr)) 58px;gap:3px}.day{min-height:62px;padding:3px}.c .p{display:none}.c{font-size:11px;padding:1px 3px}.wk{font-size:11px}.hi .acts{grid-column:1/3;grid-row:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .pin{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .pin[hidden]{display:none}
 .pinbox{background:var(--card);border-radius:18px;padding:24px;width:min(400px,100%);display:flex;flex-direction:column;gap:14px}
-@media print{:root{color-scheme:light}body{background:#fff}#install,.top,.tools,.tabs,.status,.pin,#v-record,#v-history{display:none!important}#v-report{display:block!important}main{padding:0!important}.rep{padding:0;max-width:none}.sheet{padding:0;border-radius:0}.day,.c,.zc,.chip,.sw,.dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cal{grid-template-columns:repeat(7,minmax(0,1fr)) 96px}.rbody{grid-template-columns:minmax(0,1fr) 260px}@page{size:A4 landscape;margin:10mm}}
+.gd{max-width:1100px;margin:0 auto;padding:24px max(3vw,16px) 40px;display:flex;flex-direction:column;gap:16px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:3px solid #e8651e;padding-bottom:12px}
+.gtag{background:#e8651e;color:#fff;font-weight:700;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.gsec{background:var(--card);border-radius:16px;padding:18px}
+.gh{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.g1{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.dev{background:#e8651e;border-radius:26px;padding:14px}
+.scr{position:relative;background:#0b1a4d;border:8px solid #1c1c1e;border-radius:14px;padding:10px 12px 12px 22px;color:#bfe9ff;font-family:ui-monospace,monospace;display:flex;flex-direction:column;gap:6px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cy{color:#4fd3ff;font-weight:700;font-size:14px}.bat{width:22px;height:11px;border:2px solid #4fd3ff;border-radius:2px;background:linear-gradient(90deg,#4fd3ff 70%,transparent 0)}
+.lb{font-size:12px;line-height:1.25}.lb.tiny{font-size:9.5px}.big{font-size:34px;color:#7fe7ff;font-weight:600}.mid{font-size:20px;color:#7fe7ff}
+.sbar{background:#2e9b54;color:#fff;text-align:center;font-family:'IBM Plex Sans Thai',sans-serif;font-size:17px;padding:4px;border-radius:2px;margin-left:-10px}
+.mk{position:absolute;left:-16px;width:24px;height:24px;border-radius:50%;background:#e8651e;color:#fff;border:2px solid #fff;font:700 12px/20px 'IBM Plex Sans Thai',sans-serif;text-align:center}
+.m1{top:8px}.m2{top:8px;left:auto;right:-16px}.m3{top:44px}.m4{top:100px}.m5{top:152px}.m6{top:186px}
+.nl{margin:0;padding:0;list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:6px}
+.nl li{counter-increment:n;position:relative;padding-left:34px;font-size:15px;min-height:26px}
+.nl li::before{content:counter(n);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hl{color:#c2410c}
+.note{margin-top:12px;background:color-mix(in srgb,#e8651e 12%,var(--card));border-radius:12px;padding:10px 14px;font-size:14px}
+.cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.gc span:last-child{color:var(--mute)}.ic{color:#e8651e;font-weight:800;font-size:20px;line-height:26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.st{background:color-mix(in srgb,#3aa7e0 10%,var(--card));border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.st .n{color:#e8651e;font-size:22px;font-weight:800;line-height:1.1}.st span:last-child{color:var(--mute)}
+.golink{display:inline-flex;align-items:center;text-decoration:none;margin-top:12px;font-size:16px;min-height:48px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.crit{display:flex;flex-direction:column;gap:6px}
+.crit div{display:flex;align-items:center;gap:10px;font-size:14px}
+.crit .chip{min-width:96px;text-align:center}
+.time{border:2px solid #e8651e;background:color-mix(in srgb,#e8651e 6%,var(--card))}.time .gh{color:#c2410c}
+.time p{margin:0 0 6px;font-size:14px}
+.key{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.ck li{padding-left:24px;position:relative}.ck li::before{position:absolute;left:0;font-weight:700}
+.ck .y::before{content:"✓";color:var(--ok)}.ck .n::before{content:"✕";color:var(--bad)}
+@media(max-width:700px){.g1{grid-template-columns:minmax(0,1fr)}.dev{max-width:280px;margin:0 auto}}
+@media print{:root{color-scheme:light}body{background:#fff}#install,.top,.tools,.tabs,.status,.pin,#v-record,#v-history,#v-guide{display:none!important}#v-report{display:block!important}main{padding:0!important}.rep{padding:0;max-width:none}.sheet{padding:0;border-radius:0}.day,.c,.zc,.chip,.sw,.dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cal{grid-template-columns:repeat(7,minmax(0,1fr)) 96px}.rbody{grid-template-columns:minmax(0,1fr) 260px}@page{size:A4 landscape;margin:10mm}}
 </style>
 </head>
 <body>
@@ -118,6 +155,7 @@ th{font-weight:600;color:var(--mute)}
 <a class="tab" href="#record" id="t-record"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>บันทึก</a>
 <a class="tab" href="#report" id="t-report"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>รายงาน</a>
 <a class="tab" href="#history" id="t-history"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ประวัติ</a>
+<a class="tab" href="#guide" id="t-guide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg>วิธีตรวจวัด</a>
 </nav>
 </header>
 <div class="status" id="status" role="status"></div>
@@ -184,6 +222,84 @@ th{font-weight:600;color:var(--mute)}
 <div class="hl" id="hist"></div>
 </div>
 </section>
+<section class="view" id="v-guide">
+<div class="gd">
+<div class="ghead"><div><h1>วิธีตรวจวัด · เครื่อง Temtop P600</h1><div class="sub">เครื่องวัดค่าฝุ่น PM2.5 / PM10 แบบพกพา · ฉบับย่อ อ่านง่าย ใช้ได้ทันที</div></div><span class="gtag">PM2.5 · PM10</span></div>
+
+<div class="gsec g1">
+<div class="dev" role="img" aria-label="ภาพหน้าจอเครื่อง Temtop P600 พร้อมหมายเลขกำกับ 1 ถึง 6">
+<div class="scr">
+<div class="srow"><span class="cy">Running</span><span class="bat" aria-hidden="true"></span></div>
+<div class="srow"><span class="lb">PM2.5:<br>(µg/m³)</span><span class="big">12.8</span></div>
+<div class="srow"><span class="lb">PM10:<br>(µg/m³)</span><span class="big">22.0</span></div>
+<div class="srow"><span class="lb tiny">Number of<br>particles (per/L)</span><span class="mid">1922</span></div>
+<div class="sbar">Moderate</div>
+<span class="mk m1">1</span><span class="mk m2">2</span><span class="mk m3">3</span><span class="mk m4">4</span><span class="mk m5">5</span><span class="mk m6">6</span>
+</div>
+</div>
+<div>
+<h2 class="gh">1. หน้าจอบอกอะไรบ้าง</h2>
+<ol class="nl">
+<li><b>Running</b> – เครื่องกำลังดูดอากาศและวัดค่าอยู่</li>
+<li><b>แบตเตอรี่</b> – ขีดเหลือน้อยให้ชาร์จด้วยสาย USB</li>
+<li><b>PM2.5 (µg/m³)</b> – ฝุ่นละเอียดไม่เกิน 2.5 ไมครอน <b class="hl">ค่าหลักที่ต้องกรอกในแอป</b></li>
+<li><b>PM10 (µg/m³)</b> – ฝุ่นขนาดไม่เกิน 10 ไมครอน</li>
+<li><b>Number of particles</b> – จำนวนอนุภาคต่อลิตร (ไม่ต้องจดก็ได้)</li>
+<li><b>แถบสีระดับ</b> – เป็นเกณฑ์สหรัฐฯ (US EPA) ให้ดูเกณฑ์ไทยในข้อ 4 แทน</li>
+</ol>
+<div class="note"><b>ตัวอย่าง:</b> PM2.5 = 12.8 · PM10 = 22.0 → จอขึ้น "Moderate" แต่ตามเกณฑ์ในแอปคือ <b id="gEx">ดีมาก (สีฟ้า)</b> ให้กรอกเลข <b>12.8</b> ในแอป</div>
+</div>
+</div>
+
+<div class="gsec">
+<h2 class="gh">2. ปุ่มควบคุม</h2>
+<div class="cards4">
+<div class="gc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8651e" stroke-width="2.2" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></svg><b>ปุ่ม Power</b><span>กดค้าง ~2 วินาที เพื่อเปิด / ปิดเครื่อง</span></div>
+<div class="gc"><span class="ic">2.5</span><b>ปุ่ม PM2.5</b><span>กด 1 ครั้ง เข้าหน้าแสดงค่า PM2.5</span></div>
+<div class="gc"><span class="ic">10</span><b>ปุ่ม PM10</b><span>กด 1 ครั้ง เข้าหน้าแสดงค่า PM10</span></div>
+<div class="gc"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8651e" stroke-width="2.2" aria-hidden="true"><path d="M4 20h16M7 16v-3M11 16V9M15 16v-5M19 16V6"/></svg><b>ปุ่มกราฟ (Curve)</b><span>กด 1 ครั้ง ดูกราฟค่าที่บันทึกย้อนหลัง</span></div>
+</div>
+<p class="sub" style="margin:8px 0 0">* ไม่กดปุ่มใดเลย 1 ชั่วโมง เครื่องจะปิดเอง (ยกเว้นตอนเปิดหน้ากราฟค้างไว้)</p>
+</div>
+
+<div class="gsec">
+<h2 class="gh">3. ขั้นตอนการวัด 5 ขั้น</h2>
+<div class="steps">
+<div class="st"><span class="n">1</span><b>เปิดเครื่อง</b><span>กด Power ค้าง 2 วินาที จนขึ้น Running</span></div>
+<div class="st"><span class="n">2</span><b>วางให้ถูกจุด</b><span>สูง 1–1.5 ม. ไม่บังช่องลม</span></div>
+<div class="st"><span class="n">3</span><b>รอค่านิ่ง</b><span>รอ 1–2 นาที จนตัวเลขไม่แกว่ง</span></div>
+<div class="st"><span class="n">4</span><b>กรอกในแอป</b><span>เลือกภายใน/ภายนอก ระบุบริเวณ กรอกค่า PM2.5 แล้วกดบันทึก</span></div>
+<div class="st"><span class="n">5</span><b>ปิด / เก็บ</b><span>กด Power ค้างเพื่อปิด ชาร์จถ้าแบตน้อย</span></div>
+</div>
+<a class="btn golink" href="#record">ไปหน้าบันทึกค่า</a>
+</div>
+
+<div class="g3">
+<div class="gsec">
+<h2 class="gh">4. เกณฑ์ PM2.5 ที่แอปใช้</h2>
+<div id="gCrit" class="crit"></div>
+<p class="sub" style="margin:8px 0 0">หน่วย µg/m³ · แอปตัดสินสีให้อัตโนมัติเมื่อกรอกค่า</p>
+</div>
+<div class="gsec time">
+<h2 class="gh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> เวลาที่แนะนำให้วัด</h2>
+<p><b>07:00–09:00</b> ฝุ่นมักสูงสุดของวัน</p>
+<p><b>13:00–15:00</b> ฝุ่นมักต่ำสุดของวัน</p>
+<p><b>ในอาคาร</b> วัดช่วงที่มีคนใช้ห้อง เลี่ยงตอนทำความสะอาด</p>
+<div class="key"><b>สำคัญที่สุด:</b> วัดเวลาเดิมทุกครั้ง เช่น 08:30–10:00 น. และสุ่มวัดอย่างน้อย 3 วันต่อสัปดาห์</div>
+</div>
+<div class="gsec">
+<h2 class="gh">5. ข้อควรระวัง</h2>
+<ul class="ck">
+<li class="y">ชาร์จด้วยสาย USB ~4 ชม. จนเต็ม</li>
+<li class="y">วัดทุกจุดด้วยวิธีและความสูงเดียวกัน</li>
+<li class="n">ห้ามโดนน้ำ ห้ามฉีดสเปรย์เข้าช่องลม</li>
+<li class="n">อย่าวัดใกล้ควันรถหรือควันบุหรี่</li>
+<li class="y">เช็ดด้วยผ้าแห้ง เก็บในที่แห้ง ไม่ร้อน</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </main>
 <div class="pin" id="pin" hidden><form class="pinbox" id="pinForm" novalidate>
 <h1>TL4 · ตรวจวัดฝุ่น PM2.5</h1>
@@ -245,6 +361,8 @@ document.querySelectorAll('.rf').forEach(b=>b.addEventListener('click',load));
 
 /* ---------- หน้าบันทึก ---------- */
 $('bar').innerHTML=LV.map((l,i)=>`<div style="width:${[25,12.5,12.5,25,25][i]}%;background:${l.c}"></div>`).join('');
+$('gCrit').innerHTML=LV.map((l,i)=>`<div><span class="chip" style="background:${l.c};color:${inkOf(l)}">${RANGE[i]}</span><span><b>${l.name.replace('สี','')}</b> ${l.txt}</span></div>`).join('');
+{const l=lvOf(12.8);$('gEx').textContent=l.txt.split(' — ')[0]+' ('+l.name+')'}
 $('legend').innerHTML=LV.map((l,i)=>`<span><span class="sw" style="background:${l.c}"></span>${RANGE[i]} ${l.txt.split(' — ')[0]}</span>`).join('');
 
 const TD=["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
@@ -378,8 +496,8 @@ $('prt').addEventListener('click',()=>window.print());
 
 /* ---------- เมนู ---------- */
 function route(){
-  const v=['record','report','history'].includes(location.hash.slice(1))?location.hash.slice(1):'record';
-  ['record','report','history'].forEach(n=>{$('v-'+n).classList.toggle('on',n===v);const t=$('t-'+n);if(n===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  const v=['record','report','history','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'record';
+  ['record','report','history','guide'].forEach(n=>{$('v-'+n).classList.toggle('on',n===v);const t=$('t-'+n);if(n===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   if(v!=='record'&&pin&&lastLoad&&Date.now()-lastLoad>30000)load();
 }
 function renderAll(){renderAreas();weekProg();renderReport();renderHist()}

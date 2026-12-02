@@ -279,7 +279,7 @@ $('form').addEventListener('submit',async ev=>{
   try{
     await call('POST',editing?{action:'update',id:editing,data}:{action:'add',data});
     setMsg((editing?'แก้ไขแล้ว: ':'บันทึกแล้ว: ')+ZN[zone]+' · '+area+' · '+fv(v)+' µg/m³','ok');
-    endEdit();$('val').value='';$('note').value='';meter();
+    endEdit();$('area').value='';$('val').value='';$('note').value='';meter();
   }catch(e){setMsg(e.message==='pin'?'กรุณากรอกรหัสเข้าใช้งาน แล้วกดบันทึกอีกครั้ง':e.message==='Failed to fetch'?'บันทึกไม่สำเร็จ: เชื่อมต่ออินเทอร์เน็ตไม่ได้ ข้อมูลในช่องยังอยู่ กดบันทึกอีกครั้งได้':'บันทึกไม่สำเร็จ: '+e.message,'bad')}
   busy=false;$('save').disabled=false;
 });

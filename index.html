@@ -283,7 +283,12 @@ $('form').addEventListener('submit',async ev=>{
   }catch(e){setMsg(e.message==='pin'?'กรุณากรอกรหัสเข้าใช้งาน แล้วกดบันทึกอีกครั้ง':e.message==='Failed to fetch'?'บันทึกไม่สำเร็จ: เชื่อมต่ออินเทอร์เน็ตไม่ได้ ข้อมูลในช่องยังอยู่ กดบันทึกอีกครั้งได้':'บันทึกไม่สำเร็จ: '+e.message,'bad')}
   busy=false;$('save').disabled=false;
 });
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setZone(b.dataset.z)));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  const changed=b.dataset.z!==zone;
+  setZone(b.dataset.z);
+  // สลับภายใน/ภายนอก: ล้างช่องที่กรอกไว้ (ยกเว้นระหว่างแก้ไขรายการเดิม)
+  if(changed&&!editing){$('area').value='';$('val').value='';$('note').value='';meter();setMsg('')}
+}));
 $('val').addEventListener('input',meter);
 $('cancelEdit').addEventListener('click',()=>{endEdit();$('val').value='';$('note').value='';$('area').value='';nowFill();meter();weekProg();setMsg('')});
 
